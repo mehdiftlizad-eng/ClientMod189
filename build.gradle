@@ -1,6 +1,6 @@
 buildscript {
     repositories {
-        maven { url = "https://maven.minecraftforge.net" }
+        maven { url = "https://files.minecraftforge.net/maven" }
         maven { url = "https://repo.spongepowered.org/maven" }
         mavenCentral()
     }
@@ -26,7 +26,7 @@ minecraft {
 }
 
 repositories {
-    maven { url = "https://maven.minecraftforge.net" }
+    maven { url = "https://files.minecraftforge.net/maven" }
     maven { url = "https://libraries.minecraft.net" }
     mavenCentral()
 }
