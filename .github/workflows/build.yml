@@ -1,10 +1,9 @@
-name: Build Forge Mod
+name: Build 1.8.9 Forge Mod
 
 on:
   push:
-    branches: [ "master", "main" ]
+    branches: [master, main]
   pull_request:
-    branches: [ "master", "main" ]
   workflow_dispatch:
 
 jobs:
@@ -12,25 +11,27 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - name: Checkout repository
-      uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-    - name: Set up JDK 1.8
-      uses: actions/setup-java@v4
-      with:
-        java-version: '8'
-        distribution: 'temurin'
+      - name: Set up JDK 8
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '8'
 
-    - name: Setup Gradle
-      uses: gradle/actions/setup-gradle@v3
-      with:
-        gradle-version: '3.3'
+      - name: Download Gradle 2.14.1
+        run: |
+          curl -L --retry 5 --retry-delay 2 -o /tmp/gradle-2.14.1-bin.zip https://services.gradle.org/distributions/gradle-2.14.1-bin.zip
+          unzip -q /tmp/gradle-2.14.1-bin.zip -d /tmp
 
-    - name: Build with Gradle
-      run: gradle build
+      - name: Build
+        run: /tmp/gradle-2.14.1/bin/gradle clean build --stacktrace
 
-    - name: Upload Artifact
-      uses: actions/upload-artifact@v4
-      with:
-        name: ClientMod-1.8.9
-        path: build/libs/*.jar
+      - name: Upload JAR
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ClientMod-1.8.9
+          path: build/libs/*.jar
+          if-no-files-found: warn
