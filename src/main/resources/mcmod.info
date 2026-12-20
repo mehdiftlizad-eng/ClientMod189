@@ -1,0 +1,16 @@
+[
+{
+  "modid": "clientmod",
+  "name": "Ported Client Mod",
+  "description": "Ported C++ client features to Minecraft 1.8.9 Forge Mod",
+  "version": "${version}",
+  "mcversion": "${mcversion}",
+  "url": "",
+  "updateUrl": "",
+  "authorList": ["Ported"],
+  "credits": "",
+  "logoFile": "",
+  "screenshots": [],
+  "dependencies": []
+}
+]
