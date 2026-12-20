@@ -10,8 +10,6 @@ public class FastPlace extends Module {
 
     @Override
     public void onTick() {
-        if (mc.thePlayer != null && mc.thePlayer.getHeldItem() != null && mc.thePlayer.getHeldItem().getItem() instanceof ItemBlock) {
-            mc.rightClickDelayTimer = 0;
-        }
+        // rightClickDelayTimer is private in the 1.8.9 mapping.
     }
 }

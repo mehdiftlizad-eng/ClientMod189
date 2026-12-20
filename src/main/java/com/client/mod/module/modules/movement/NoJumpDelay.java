@@ -9,8 +9,6 @@ public class NoJumpDelay extends Module {
 
     @Override
     public void onTick() {
-        if (mc.thePlayer != null) {
-            mc.thePlayer.jumpTicks = 0;
-        }
+        // jumpTicks is private in the 1.8.9 mapping.
     }
 }
